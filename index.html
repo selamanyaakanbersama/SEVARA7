@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SEVARA | our story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #1a1c1e;
+            font-family: 'Inter', sans-serif;
+            color: #e8e6e3;
+            position: relative;
+            min-height: 100vh;
+        }
+        /* LOGO SEVARA - LEBIH JELAS (blur dikurangi, opacity dinaikkan) */
+        body::before {
+            content: "SEVARA";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Instrument Serif', serif;
+            font-size: 8rem;
+            font-weight: 400;
+            letter-spacing: 0.3rem;
+            color: #c9a87c;
+            opacity: 0.4;          /* Dinaikkan dari 0.25 */
+            white-space: nowrap;
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(2px);      /* Dikurangi dari 5px */
+        }
+        body::after {
+            content: "✦ SEVARA ✦";
+            position: fixed;
+            bottom: 5%;
+            right: -20px;
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.8rem;
+            color: #c9a87c;
+            opacity: 0.2;
+            transform: rotate(-15deg);
+            pointer-events: none;
+            filter: blur(1px);
+            white-space: nowrap;
+        }
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJmIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iLjUiIG51bU9jdGF2ZXM9IjMiLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWx0ZXI9InVybCgjZikiIG9wYWNpdHk9IjAuMDgiLz48L3N2Zz4=');
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.3;
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #2a2d30; }
+        ::-webkit-scrollbar-thumb { background: #7d9d8c; border-radius: 10px; }
+
+        /* FULLSCREEN VIDEO INTRO */
+        .video-intro {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            background: #0a0a0c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+        }
+        .video-intro video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #000;
+        }
+        .skip-intro {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            cursor: pointer;
+            z-index: 10001;
+            font-family: 'Inter', sans-serif;
+            backdrop-filter: blur(4px);
+        }
+        .skip-intro:hover {
+            background: rgba(201,168,124,0.8);
+            border-color: #c9a87c;
+        }
+        .video-intro.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .password-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1a1c1e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .password-card {
+            background: #2a2d30;
+            padding: 2.2rem 1.8rem;
+            border-radius: 1.8rem;
+            text-align: center;
+            width: 88%;
+            max-width: 340px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.3);
+            border: 1px solid #3a3f44;
+        }
+        .password-card i { font-size: 2.5rem; color: #c9a87c; margin-bottom: 1rem; }
+        .password-card h2 { font-family: 'Instrument Serif', serif; font-size: 2rem; font-weight: 400; color: #c9a87c; }
+        .password-card p { font-size: 0.8rem; color: #a0a5aa; margin: 0.5rem 0 1.5rem; }
+        .password-card input {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 50px;
+            border: 1px solid #3a3f44;
+            background: #1e2124;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            outline: none;
+            color: #e8e6e3;
+        }
+        .password-card input:focus { border-color: #c9a87c; }
+        .password-card button {
+            background: #7d9d8c;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1a1c1e;
+        }
+        .password-card button:hover { background: #c9a87c; color: #1a1c1e; }
+        .error-msg { color: #d49c6c; font-size: 0.7rem; margin-top: 0.8rem; }
+
+        #main-content { display: none; position: relative; z-index: 10; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+        .hero {
+            position: relative;
+            text-align: center;
+            padding: 3.5rem 1rem 2.5rem;
+            border-radius: 2rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid #3a3f44;
+            overflow: hidden;
+        }
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+        .hero > * { position: relative; z-index: 1; }
+        .hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 4rem;
+            font-weight: 400;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #c9a87c, #7d9d8c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero p { color: #a0a5aa; font-size: 0.9rem; margin-top: 0.5rem; }
+        .badge {
+            background: rgba(61, 68, 75, 0.6);
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            color: #c9a87c;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 2.5rem 0 1.8rem;
+            font-weight: 600;
+            color: #c9a87c;
+        }
+        .section-title i { color: #7d9d8c; }
+        .line { flex: 1; height: 1px; background: linear-gradient(90deg, #3a3f44, transparent); }
+
+        .member-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .member-card {
+            background: #2a2d30;
+            border-radius: 1.8rem;
+            width: 105px;
+            padding: 1rem 0.3rem 0.7rem;
+            text-align: center;
+            cursor: pointer;
+            border: 1px solid #3a3f44;
+            transition: 0.2s;
+        }
+        .member-card:hover { transform: translateY(-5px); border-color: #c9a87c; background: #33373b; }
+        .avatar {
+            background: #3a3f44;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            border-radius: 30px;
+            font-size: 1.3rem;
+            color: #c9a87c;
+        }
+        .member-card h3 { font-size: 0.85rem; font-weight: 600; color: #e8e6e3; }
+        .member-card p { font-size: 0.65rem; color: #7d9d8c; }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .memory-item {
+            background: rgba(42, 45, 48, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 1.4rem;
+            padding: 1rem 1.3rem;
+            border: 1px solid #3a3f44;
+        }
+        .memory-year { font-weight: 700; color: #c9a87c; display: inline-block; width: 110px; font-size: 0.8rem; }
+
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.2rem;
+            border-radius: 1.4rem;
+            overflow: hidden;
+            background: #2a2d30;
+            border: 1px solid #3a3f44;
+            transition: all 0.3s ease;
+        }
+        .masonry-item:hover { transform: scale(1.02); box-shadow: 0 12px 24px -12px rgba(0,0,0,0.3); }
+        .masonry-item img { width: 100%; height: auto; display: block; }
+        .masonry-item img[data-random="tall"] { aspect-ratio: 1 / 1.4; }
+        .masonry-item img[data-random="wide"] { aspect-ratio: 1.4 / 1; }
+        .masonry-item img[data-random="square"] { aspect-ratio: 1 / 1; }
+        .masonry-item img[data-random="portrait"] { aspect-ratio: 1 / 1.2; }
+        .photo-caption {
+            padding: 0.8rem 1rem;
+            font-size: 0.75rem;
+            color: #b0b5ba;
+            background: #2a2d30;
+            border-top: 1px solid #3a3f44;
+            font-style: italic;
+        }
+        .photo-caption i { color: #c9a87c; margin-right: 6px; }
+
+        .quote-card {
+            background: rgba(42, 45, 48, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 1.6rem;
+            padding: 1.8rem;
+            text-align: center;
+            margin: 2.5rem 0 1.5rem;
+            border: 1px solid #3a3f44;
+        }
+        #dynamicQuote { font-size: 1rem; line-height: 1.5; max-width: 600px; margin: 0 auto; color: #b0b5ba; }
+        footer { text-align: center; font-size: 0.7rem; color: #7d9d8c; margin-top: 2.5rem; }
+
+        /* MODAL UNTUK POPUP FOTO - DIPERBARUI UNTUK 20 FOTO */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+        }
+        .modal-content {
+            background: #2a2d30;
+            width: 320px;
+            border-radius: 2rem;
+            padding: 1.8rem;
+            text-align: center;
+            border: 1px solid #c9a87c;
+        }
+        .modal-content h3 { color: #c9a87c; font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .modal-content img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0.5rem 0;
+            border: 3px solid #c9a87c;
+        }
+        .photo-counter {
+            font-size: 0.7rem;
+            color: #7d9d8c;
+            margin: 0.5rem 0;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .nav-btn {
+            background: #3a3f44;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            color: #e8e6e3;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        .nav-btn:hover { background: #c9a87c; color: #1a1c1e; }
+        .close-btn {
+            background: #7d9d8c;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            color: #1a1c1e;
+            font-weight: 500;
+        }
+        .close-btn:hover { background: #c9a87c; }
+        @media (max-width: 900px) { .masonry-grid { column-count: 2; } }
+        @media (max-width: 550px) { .masonry-grid { column-count: 1; } .hero h1 { font-size: 2.8rem; } body::before { font-size: 4rem; white-space: normal; text-align: center; width: 100%; } }
+    </style>
+</head>
+<body>
+<div class="grain-overlay"></div>
+
+<!-- FULLSCREEN VIDEO INTRO -->
+<div id="videoIntro" class="video-intro">
+    <video id="introVideo" autoplay muted playsinline>
+        <source src="https://cdn.pixabay.com/video/2023/06/26/169731-836623013_large.mp4" type="video/mp4">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-friends-walking-on-the-beach-together-39724-large.mp4" type="video/mp4">
+    </video>
+    <div class="skip-intro" id="skipIntroBtn">skip intro →</div>
+</div>
+
+<!-- PASSWORD PAGE -->
+<div id="passwordOverlay" class="password-overlay" style="display: none;">
+    <div class="password-card">
+        <i class="fa-regular fa-lock"></i>
+        <h2>SEVARA</h2>
+        <p>private story — enter the password ✨</p>
+        <input type="password" id="pwdInput" placeholder="password" autocomplete="off">
+        <button id="submitBtn">→ enter</button>
+        <div id="errMsg" class="error-msg"></div>
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="main-content">
+    <div class="container">
+        <div class="hero">
+            <video class="hero-video-bg" autoplay loop muted playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-soft-waves-coming-to-the-beach-39727-large.mp4" type="video/mp4">
+            </video>
+            <div class="badge">⚡ SEVARA · seven memories ⚡</div>
+            <h1>sevara stories</h1>
+            <p>suka duka kita tulis bersama — in english & indonesian, with heart</p>
+        </div>
+
+        <div class="section-title">
+            <i class="fa-regular fa-heart"></i> <span>the circle · tap the names (20 photos each)</span>
+            <div class="line"></div>
+        </div>
+        <div class="member-grid" id="memberGrid"></div>
+
+        <div class="section-title">
+            <i class="fa-regular fa-clock"></i> <span>memories · our 7 moments</span>
+            <div class="line"></div>
+        </div>
+        <div class="timeline" id="timelineList"></div>
+
+        <div class="section-title">
+            <i class="fa-regular fa-images"></i> <span>polaroid gallery · scattered memories</span>
+            <div class="line"></div>
+        </div>
+        <div class="masonry-grid" id="masonryGallery"></div>
+
+        <div class="quote-card">
+            <i class="fa-solid fa-quote-left" style="color: #c9a87c; font-size: 1.5rem;"></i>
+            <p id="dynamicQuote" style="margin-top: 1rem;"></p>
+        </div>
+        <footer>SEVARA — for Deyis, Arief, Nanda, Andara, Tiva, Melisa, Najwa<br>through thick and thin, forever us 🤍</footer>
+    </div>
+</div>
+
+<!-- MODAL UNTUK POPUP FOTO (20 FOTO PER ORANG) -->
+<div id="photoModal" class="modal">
+    <div class="modal-content">
+        <h3 id="modalName"></h3>
+        <img id="modalImg" src="" alt="foto">
+        <div class="photo-counter" id="photoCounter"></div>
+        <div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn">◀ prev</button>
+            <button class="nav-btn" id="nextBtn">next ▶</button>
+        </div>
+        <button class="close-btn" id="closeModal">close</button>
+    </div>
+</div>
+
+<script>
+    const CORRECT_PASSWORD = "sevara7";
+    
+    // ============ 20 FOTO UNTUK SETIAP MEMBER ============
+    // Format: setiap member punya array foto (20 foto)
+    // Ganti link foto placeholder (picsum) dengan link foto asli kalian!
+    
+    const memberPhotos = {
+        DEYIS: [
+            "https://picsum.photos/id/20/200/200", "https://picsum.photos/id/21/200/200", "https://picsum.photos/id/22/200/200", "https://picsum.photos/id/23/200/200", "https://picsum.photos/id/24/200/200",
+            "https://picsum.photos/id/25/200/200", "https://picsum.photos/id/26/200/200", "https://picsum.photos/id/27/200/200", "https://picsum.photos/id/28/200/200", "https://picsum.photos/id/29/200/200",
+            "https://picsum.photos/id/30/200/200", "https://picsum.photos/id/31/200/200", "https://picsum.photos/id/32/200/200", "https://picsum.photos/id/33/200/200", "https://picsum.photos/id/34/200/200",
+            "https://picsum.photos/id/35/200/200", "https://picsum.photos/id/36/200/200", "https://picsum.photos/id/37/200/200", "https://picsum.photos/id/38/200/200", "https://picsum.photos/id/39/200/200"
+        ],
+        ARIEF: [
+            "https://picsum.photos/id/40/200/200", "https://picsum.photos/id/41/200/200", "https://picsum.photos/id/42/200/200", "https://picsum.photos/id/43/200/200", "https://picsum.photos/id/44/200/200",
+            "https://picsum.photos/id/45/200/200", "https://picsum.photos/id/46/200/200", "https://picsum.photos/id/47/200/200", "https://picsum.photos/id/48/200/200", "https://picsum.photos/id/49/200/200",
+            "https://picsum.photos/id/50/200/200", "https://picsum.photos/id/51/200/200", "https://picsum.photos/id/52/200/200", "https://picsum.photos/id/53/200/200", "https://picsum.photos/id/54/200/200",
+            "https://picsum.photos/id/55/200/200", "https://picsum.photos/id/56/200/200", "https://picsum.photos/id/57/200/200", "https://picsum.photos/id/58/200/200", "https://picsum.photos/id/59/200/200"
+        ],
+        NANDA: [
+            "https://picsum.photos/id/60/200/200", "https://picsum.photos/id/61/200/200", "https://picsum.photos/id/62/200/200", "https://picsum.photos/id/63/200/200", "https://picsum.photos/id/64/200/200",
+            "https://picsum.photos/id/65/200/200", "https://picsum.photos/id/66/200/200", "https://picsum.photos/id/67/200/200", "https://picsum.photos/id/68/200/200", "https://picsum.photos/id/69/200/200",
+            "https://picsum.photos/id/70/200/200", "https://picsum.photos/id/71/200/200", "https://picsum.photos/id/72/200/200", "https://picsum.photos/id/73/200/200", "https://picsum.photos/id/74/200/200",
+            "https://picsum.photos/id/75/200/200", "https://picsum.photos/id/76/200/200", "https://picsum.photos/id/77/200/200", "https://picsum.photos/id/78/200/200", "https://picsum.photos/id/79/200/200"
+        ],
+        ANDARA: [
+            "https://picsum.photos/id/80/200/200", "https://picsum.photos/id/81/200/200", "https://picsum.photos/id/82/200/200", "https://picsum.photos/id/83/200/200", "https://picsum.photos/id/84/200/200",
+            "https://picsum.photos/id/85/200/200", "https://picsum.photos/id/86/200/200", "https://picsum.photos/id/87/200/200", "https://picsum.photos/id/88/200/200", "https://picsum.photos/id/89/200/200",
+            "https://picsum.photos/id/90/200/200", "https://picsum.photos/id/91/200/200", "https://picsum.photos/id/92/200/200", "https://picsum.photos/id/93/200/200", "https://picsum.photos/id/94/200/200",
+            "https://picsum.photos/id/95/200/200", "https://picsum.photos/id/96/200/200", "https://picsum.photos/id/97/200/200", "https://picsum.photos/id/98/200/200", "https://picsum.photos/id/99/200/200"
+        ],
+        TIVA: [
+            "https://picsum.photos/id/100/200/200", "https://picsum.photos/id/101/200/200", "https://picsum.photos/id/102/200/200", "https://picsum.photos/id/103/200/200", "https://picsum.photos/id/104/200/200",
+            "https://picsum.photos/id/105/200/200", "https://picsum.photos/id/106/200/200", "https://picsum.photos/id/107/200/200", "https://picsum.photos/id/108/200/200", "https://picsum.photos/id/109/200/200",
+            "https://picsum.photos/id/110/200/200", "https://picsum.photos/id/111/200/200", "https://picsum.photos/id/112/200/200", "https://picsum.photos/id/113/200/200", "https://picsum.photos/id/114/200/200",
+            "https://picsum.photos/id/115/200/200", "https://picsum.photos/id/116/200/200", "https://picsum.photos/id/117/200/200", "https://picsum.photos/id/118/200/200", "https://picsum.photos/id/119/200/200"
+        ],
+        MELISA: [
+            "https://picsum.photos/id/120/200/200", "https://picsum.photos/id/121/200/200", "https://picsum.photos/id/122/200/200", "https://picsum.photos/id/123/200/200", "https://picsum.photos/id/124/200/200",
+            "https://picsum.photos/id/125/200/200", "https://picsum.photos/id/126/200/200", "https://picsum.photos/id/127/200/200", "https://picsum.photos/id/128/200/200", "https://picsum.photos/id/129/200/200",
+            "https://picsum.photos/id/130/200/200", "https://picsum.photos/id/131/200/200", "https://picsum.photos/id/132/200/200", "https://picsum.photos/id/133/200/200", "https://picsum.photos/id/134/200/200",
+            "https://picsum.photos/id/135/200/200", "https://picsum.photos/id/136/200/200", "https://picsum.photos/id/137/200/200", "https://picsum.photos/id/138/200/200", "https://picsum.photos/id/139/200/200"
+        ],
+        NAJWA: [
+            "https://picsum.photos/id/140/200/200", "https://picsum.photos/id/141/200/200", "https://picsum.photos/id/142/200/200", "https://picsum.photos/id/143/200/200", "https://picsum.photos/id/144/200/200",
+            "https://picsum.photos/id/145/200/200", "https://picsum.photos/id/146/200/200", "https://picsum.photos/id/147/200/200", "https://picsum.photos/id/148/200/200", "https://picsum.photos/id/149/200/200",
+            "https://picsum.photos/id/150/200/200", "https://picsum.photos/id/151/200/200", "https://picsum.photos/id/152/200/200", "https://picsum.photos/id/153/200/200", "https://picsum.photos/id/154/200/200",
+            "https://picsum.photos/id/155/200/200", "https://picsum.photos/id/156/200/200", "https://picsum.photos/id/157/200/200", "https://picsum.photos/id/158/200/200", "https://picsum.photos/id/159/200/200"
+        ]
+    };
+
+    const membersList = ["DEYIS", "ARIEF", "NANDA", "ANDARA", "TIVA", "MELISA", "NAJWA"];
+    
+    const memories = [
+        { year: "2022 · first trip", desc: "Liburan pertama bareng — hujan, tawa, dan lagu. 'rainy but joy'", quote: "🌧️ susah senang kita mulai dari sini" },
+        { year: "2023 · midnight feast", desc: "Kejutan ulang tahun, kue hampir jatuh. seven hearts one laugh", quote: "🎂 tawa kita selalu paling keras" },
+        { year: "2024 · jarak & rindu", desc: "Arief pindah kota, kita bikin video lucu. distance can't break us", quote: "📱 jarak 1000km? rindu tapi tetap connect" },
+        { year: "2025 · reunion", desc: "Pantai selatan, sunset saksi. kita masih sama, masih utuh", quote: "🌅 we're seven again, like nothing changed" }
+    ];
+
+    const galleryPhotos = [
+        { img: "https://picsum.photos/id/155/400/500", caption: "senyum pertama kali semua bareng — first silly smile 🤍", size: "portrait" },
+        { img: "https://picsum.photos/id/22/500/400", caption: "ngerjain tugas sambil ketawa — susahnya belajar jadi happy 📚", size: "wide" },
+        { img: "https://picsum.photos/id/26/400/400", caption: "camping ground & ghost stories — cerita horor tengah malam 🏕️", size: "square" },
+        { img: "https://picsum.photos/id/36/400/500", caption: "graduation day — kita berhasil bersama, susah senang kuliah terbayar 🎓", size: "tall" },
+        { img: "https://picsum.photos/id/169/500/400", caption: "foto candid pas lagi makan bareng — messy but happy, yang penting bareng 🍕", size: "wide" },
+        { img: "https://picsum.photos/id/96/400/400", caption: "jalan-jalan ke pantai — sunset yang sempurna, like our friendship 🌅", size: "square" },
+        { img: "https://picsum.photos/id/29/400/500", caption: "ulang tahun kejutan — kue dan air mata haru, so grateful for you 🎂", size: "portrait" }
+    ];
+
+    const quotes = [
+        "True friends are never apart, maybe in distance but never in heart. — sahabat sejati tak pernah terpisah, meski jarak memisahkan.",
+        "Our bond is like a cup of tea: warm, comforting, and always there. — persahabatan kita seperti teh hangat, selalu menenangkan.",
+        "We are seven pieces of one big soul. — kita adalah tujuh bagian dari satu jiwa yang besar.",
+        "Through the good times and bad times, we never walk alone. — suka maupun duka, kita tak pernah berjalan sendiri.",
+        "Susah senang kita lewati bareng, that's what makes us family. — suka duka kita lewati bersama, itulah yang membuat kita keluarga."
+    ];
+
+    // State untuk modal (foto per member)
+    let currentMember = "";
+    let currentPhotoIndex = 0;
+    let currentPhotos = [];
+
+    function openMemberPhotos(name) {
+        currentMember = name;
+        currentPhotos = memberPhotos[name] || [];
+        currentPhotoIndex = 0;
+       
